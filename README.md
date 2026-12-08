@@ -20,9 +20,13 @@ On the machine that runs the T3 Code server, you can also copy the files to `~/.
 
 T3 Code always renders code with the Shiki `pierre-dark` and `pierre-light` themes. Each theme ships CSS that swaps those colors for Catppuccin ones and adds the italics of the VS Code theme (comments, functions, types, parameters). In light mode T3 darkens the `pierre-light` colors for contrast before rendering them, so `build.py` applies the same adjustment to find the colors to replace.
 
+## Diff viewer and file editor
+
+The diff viewer and the file editor render inside a shadow DOM, where a theme's CSS only reaches inherited CSS variables. The background, added and removed lines, change markers (modified files are yellow, as in VS Code), selection and cursor follow the theme. Syntax colors there are inline styles set by pierre, so they stay pierre colors.
+
 ## Limitations
 
-- The CSS remap covers code blocks in the chat. Syntax colors inside diffs stay on pierre.
+- Syntax colors follow Catppuccin in chat code blocks only. Diffs and the file editor keep pierre's syntax colors (see above).
 - Pierre gives some scopes the same color, so Catppuccin cannot tell them apart. In type annotations, `string` and `boolean` come out yellow like class names. In Latte, parameters share the punctuation color.
 - Terminal ANSI colors cannot be themed.
 

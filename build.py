@@ -173,6 +173,7 @@ def colors(p):
 
 def css(p):
     s = ".dark " if p["appearance"] == "dark" else ":root:not(.dark) "
+    root = ":root.dark" if p["appearance"] == "dark" else ":root:not(.dark)"
     r, g, b = rgb(p["mauve"])
     light = p["appearance"] == "light"
     pierre = "pierre-light" if light else "pierre-dark"
@@ -195,6 +196,18 @@ def css(p):
         f"{s}[data-slot=\"sidebar\"] a[href=\"/\"] {{ color: {p['mauve']}; }}",
         f"{s}[data-settings-page-scroll] h2, {s}nav[aria-label=\"Settings sections\"] h3 "
         f"{{ color: {p['mauve']}; }}",
+        "",
+        "/* Status and diff colors: T3 sets these outside the theme roles. Modified is yellow as in VS Code. */",
+        f"{root} {{ --success: {p['green']}; --success-foreground: {p['green']}; "
+        f"--info: {p['blue']}; --info-foreground: {p['blue']}; "
+        f"--diff-addition: {p['green']}; --diff-addition-foreground: {p['green']}; "
+        f"--diff-added-icon: {p['green']}; --diff-deletion: {p['red']}; "
+        f"--diff-deletion-foreground: {p['red']}; --diff-modified-icon: {p['yellow']}; "
+        f"--diffs-addition-color-override: {p['green']}; "
+        f"--diffs-deletion-color-override: {p['red']}; --diffs-modified-color: {p['yellow']}; }}",
+        "/* Diff viewer and file editor (shadow DOM): only inherited variables get through. */",
+        f"{s}diffs-container {{ --diffs-editor-selection-bg: {p['overlay2']}{'4d' if light else '40'}; "
+        f"--diffs-editor-cursor-fg: {p['rosewater']}; }}",
         "",
         f"/* Syntax: T3 always renders code with {pierre}; remap its colors to "
         f"Catppuccin {p['name']}. */",
